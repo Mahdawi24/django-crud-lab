@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}{{ student.first_name }} {{ student.last_name }} | Student Manager{% endblock %}
+
+{% block content %}
+<h1>{{ student.first_name }} {{ student.last_name }}</h1>
+<p>Email: {{ student.email }}</p>
+<p>Enrolled: {{ student.is_enrolled }}</p>
+
+<a href="/students/{{ student.id }}/edit/">Edit Student</a>
+<a href="/students/{{ student.id }}/delete/">Delete Student</a>
+<a href="/students/">Back to Students</a>
+{% endblock %}
