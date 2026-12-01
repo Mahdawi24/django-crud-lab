@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ note.title }} | Student Manager{% endblock %}
+{% block content %}
+<h1>{{ note.title }}</h1>
+<p>{{ note.body|linebreaks }}</p>
+<p>For <a href="{% url 'student-detail' student.id %}">{{ student.first_name }} {{ student.last_name }}</a></p>
+<a href="{% url 'note-update' student.id note.id %}">Edit</a>
+<a href="{% url 'note-delete' student.id note.id %}">Delete</a>
+{% endblock %}

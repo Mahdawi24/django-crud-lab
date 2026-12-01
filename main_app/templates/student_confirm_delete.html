@@ -11,5 +11,5 @@
     <button type="submit">Yes, delete</button>
 </form>
 
-<a href="/students/{{ student.id }}/">Cancel</a>
+<a href="{% url 'student-detail' student.id %}">Cancel</a>
 {% endblock %}

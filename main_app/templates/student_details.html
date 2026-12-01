@@ -7,7 +7,17 @@
 <p>Email: {{ student.email }}</p>
 <p>Enrolled: {{ student.is_enrolled }}</p>
 
-<a href="/students/{{ student.id }}/edit/">Edit Student</a>
-<a href="/students/{{ student.id }}/delete/">Delete Student</a>
-<a href="/students/">Back to Students</a>
+<a href="{% url 'student-update' student.id %}">Edit Student</a>
+<a href="{% url 'student-delete' student.id %}">Delete Student</a>
+<a href="{% url 'students' %}">Back to Students</a>
+
+<h2>Notes</h2>
+<p><a href="{% url 'note-create' student.id %}">Add note</a></p>
+<ul>
+    {% for note in student.notes.all %}
+        <li><a href="{% url 'note-detail' student.id note.id %}">{{ note.title }}</a></li>
+    {% empty %}
+        <li>No notes yet.</li>
+    {% endfor %}
+</ul>
 {% endblock %}
